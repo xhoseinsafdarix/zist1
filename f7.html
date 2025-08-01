@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>فصل 7 - آزمون</title>
+  <style>
+    body { font-family: sans-serif; background-color: #fefefe; padding: 40px; max-width: 800px; margin: auto; }
+    .question { background: #f9f9f9; border: 1px solid #ccc; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .options label { display: block; margin: 10px 0; }
+    button {
+      background-color: #3498db; color: white; padding: 10px 20px;
+      border: none; border-radius: 6px; cursor: pointer; font-size: 16px;
+    }
+    #result { margin-top: 20px; font-weight: bold; }
+    #timer { font-weight: bold; color: red; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <h2>آزمون فصل 7</h2>
+  <div id="timer">زمان باقی‌مانده: 6:00</div>
+  <form id="quizForm">
+    
+        <div class="question">
+          <p>1. دفع مواد زائد از طریق کدام اندام صورت می‌گیرد؟</p>
+          <div class="options"><label><input type="radio" name="q1" value=1> کلیه</label>
+<label><input type="radio" name="q1" value=0> قلب</label>
+<label><input type="radio" name="q1" value=0> معده</label>
+<label><input type="radio" name="q1" value=0> ریه</label></div>
+        </div>
+        
+        <div class="question">
+          <p>2. نفرون در کدام اندام قرار دارد؟</p>
+          <div class="options"><label><input type="radio" name="q2" value=1> کلیه</label>
+<label><input type="radio" name="q2" value=0> کبد</label>
+<label><input type="radio" name="q2" value=0> معده</label>
+<label><input type="radio" name="q2" value=0> مثانه</label></div>
+        </div>
+        
+        <div class="question">
+          <p>3. ادرار چگونه ساخته می‌شود؟</p>
+          <div class="options"><label><input type="radio" name="q3" value=1> تصفیه خون در کلیه</label>
+<label><input type="radio" name="q3" value=0> تجزیه غذا</label>
+<label><input type="radio" name="q3" value=0> تنفس سلولی</label>
+<label><input type="radio" name="q3" value=0> تعرق پوست</label></div>
+        </div>
+        
+    <button type="button" onclick="checkAnswers()">ارسال پاسخ</button>
+  </form>
+  <div id="result"></div>
+  <script>
+    function checkAnswers() {
+      let form = document.getElementById("quizForm");
+      let formData = new FormData(form);
+      let score = 0;
+      for (let [k, v] of formData.entries()) {
+        score += parseInt(v);
+      }
+      let percent = Math.round((score / 3) * 100);
+      document.getElementById("result").innerText = `✅ نمره شما: ${score} از 3  (درصد: ${percent}٪)`;
+    }
+
+    // Timer
+    let totalTime = 6 * 60; // 6 minutes
+    let timerDisplay = document.getElementById("timer");
+    let interval = setInterval(() => {
+      totalTime--;
+      let minutes = Math.floor(totalTime / 60);
+      let seconds = totalTime % 60;
+      timerDisplay.innerText = `⏳ زمان باقی‌مانده: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+      if (totalTime <= 0) {
+        clearInterval(interval);
+        checkAnswers();
+        alert("⏰ زمان تمام شد! پاسخ‌ها ثبت شدند.");
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
